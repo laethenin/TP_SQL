@@ -1,3 +1,7 @@
+---------------------------------------
+      -- Création de tables --
+---------------------------------------
+
 CREATE TABLE FOURNISSEUR (
     ID INT(11) PRIMARY KEY,
     NOM VARCHAR(25)
@@ -26,7 +30,10 @@ CREATE TABLE COMPO (
     QTE INT(11)
 );
 
--- Deuxieme requete realisee apres la creation des tables
+--------------------------------------------------------------------------------
+-- Ajout de contraintes, Deuxieme requete realisee apres la creation des tables
+--------------------------------------------------------------------------------
+
 ALTER TABLE ARTICLE ADD CONSTRAINT FOREIGN KEY (ID_FOU) REFERENCES FOURNISSEUR (ID);
 ALTER TABLE COMPO ADD CONSTRAINT FOREIGN KEY (ID_ART) REFERENCES ARTICLE (ID);
 ALTER TABLE COMPO ADD CONSTRAINT FOREIGN KEY (ID_BON) REFERENCES BON (ID);
