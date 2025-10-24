@@ -21,12 +21,12 @@ INSERT INTO ARTICLE (ID, REF, DESIGNATION, PRIX, ID_FOU) values (9, 'F03', 'Coff
 INSERT INTO ARTICLE (ID, REF, DESIGNATION, PRIX, ID_FOU) values (10, 'F04', 'Fraises d’encastrement', 8.14, 2);
 
 -----------------------------
-----Création d'un bon----
+----Insertion d'un bon----
 -----------------------------
 INSERT INTO BON (ID, NUMERO, DATE_CMDE, DELAI, ID_FOU) values (1, 1, '2025-10-23', 3, 1);
 
 ---------------------------------
--- Création de la compo du bon
+-- Insertion de la compo du bon
 ---------------------------------
 INSERT INTO COMPO (ID_BON, ID_ART, QTE) values (1, 1, 3);
 INSERT INTO COMPO (ID_BON, ID_ART, QTE) values (1, 5, 4);
