@@ -99,6 +99,7 @@ JOIN compo ON bon.id = compo.id_bon
 JOIN article ON article.id = compo.id_art
 WHERE bon.date_cmde BETWEEN '2019/04/01' AND '2019/04/30';
 ----- MONTH(bon.date_cmde)=4---
+
 -----------------------------------
 ----- Requêtes plus difficiles-----
 -----------------------------------
@@ -111,10 +112,28 @@ WHERE A1.id_fou != A2.id_fou;
 
 
 --------- b : total commandes mois par mois ---------
-SELECT MONTH(bon.date_cmde) as mois, SUM(article.prix * compo.qte) as 'prix total des commandes du mois'
+SELECT YEAR(bon.date_cmde) as annee, MONTH(bon.date_cmde) as mois, SUM(article.prix * compo.qte) as 'prix total des commandes du mois'
 FROM bon
 JOIN compo ON bon.id = compo.id_bon
 JOIN article ON article.id = compo.id_art
-GROUP BY MONTH(bon.date_cmde);
+GROUP BY YEAR(bon.date_cmde), MONTH(bon.date_cmde);
 
 ------ c : bons de commande sans article------
+SELECT bon.numero as bon_sans_article
+FROM bon
+WHERE NOT EXISTS (
+    SELECT bon.numero 
+    FROM compo 
+    WHERE bon.id = compo.id_bon 
+);
+
+---------- d : prix moyen des bons de commande par fournisseur -------
+SELECT SUM(article.prix * compo.qte) as total_prix_commande, fournisseur.nom
+FROM bon
+JOIN compo ON bon.id = compo.id_bon
+JOIN article ON article.id = compo.id_art
+JOIN fournisseur ON fournisseur.id = bon.id_fou
+GROUP BY fournisseur.nom;
+--------- j'ai fait un script qui calcule le prix total des commandes pour chaque fournisseur--------
+----------mais je n'ai pas réussi à calculer la moyenne de ces prix---
+
